@@ -123,7 +123,9 @@ const T_WAIT=(p,a)=>`Hola, ${first(p.name)}. Ha quedado libre una cita que encaj
 function hoursText(){const g=[];ORD.forEach(d=>{const w=S.cfg.week[d];if(!w.on)return;const k=w.r.filter(x=>x[0]&&x[1]).map(([a,b])=>`${a}–${b}`).join(' y ');const l=g[g.length-1];if(l&&l.k===k&&ORD.indexOf(l.e)+1===ORD.indexOf(d))l.e=d;else g.push({s:d,e:d,k})});return g.map(x=>`${DC[x.s]}${x.s!==x.e?'–'+DC[x.e]:''} · ${x.k}`).join('<br>')||'Consultar'}
 
 // ---------- Fotos ----------
-function paintPhotos(){document.querySelectorAll('[data-photo]').forEach(el=>{const k=el.dataset.photo,src=S.photos[k];el.querySelectorAll(':scope>img,:scope>.art,:scope>.tag').forEach(n=>n.remove());el.insertAdjacentHTML('afterbegin',src?`<img alt="" src="${esc(src)}">`:(ART[k]||ART[k.split('-')[0]]||(k.startsWith('blog-')?ART.blog:'')||'')+(el.closest('#pub')&&k!=='hero'?'<span class="tag">Foto pendiente</span>':''))})}
+// Fotos por defecto (se pueden sustituir desde el panel → Fotos de la web)
+const DEFPH={ciat:'img/tratamientos/ciatica.jpg',lumb:'img/tratamientos/lumbalgia.jpg',musc:'img/tratamientos/problemas-musculares.jpg',dep:'img/tratamientos/lesiones-deportivas.jpg',dren:'img/tratamientos/drenaje-linfatico.jpg','blog-b1':'img/tratamientos/ciatica.jpg','blog-b2':'img/tratamientos/lumbalgia.jpg','blog-b3':'img/tratamientos/drenaje-linfatico.jpg'};
+function paintPhotos(){document.querySelectorAll('[data-photo]').forEach(el=>{const k=el.dataset.photo,src=S.photos[k]||DEFPH[k];el.querySelectorAll(':scope>img,:scope>.art,:scope>.tag').forEach(n=>n.remove());el.insertAdjacentHTML('afterbegin',src?`<img alt="" src="${esc(src)}">`:(ART[k]||ART[k.split('-')[0]]||(k.startsWith('blog-')?ART.blog:'')||'')+(el.closest('#pub')&&k!=='hero'?'<span class="tag">Foto pendiente</span>':''))})}
 
 // ---------- Web pública ----------
 const svcBySlug=s=>SERV.find(x=>x.slug===s);
@@ -150,7 +152,7 @@ function renderTreat(s){
   <h2>Síntomas habituales</h2><ul class="sx">${s.sx.map(x=>`<li>${x}</li>`).join('')}</ul>
   ${s.alert?`<div class="alert"><b>Importante.</b> ${s.alert}</div>`:''}
   <h2 id="como-${s.slug}">Cómo lo tratamos</h2><div class="st">${s.steps.map(([t,d])=>`<div><span><b>${t}</b><p>${d}</p></span></div>`).join('')}</div>
-  <div class="gal"><div class="ph" data-photo="${s.id}-2"></div><div class="ph" data-photo="${s.id}-3"></div></div>
+  ${S.photos[s.id+'-2']||S.photos[s.id+'-3']?`<div class="gal">${[2,3].filter(n=>S.photos[s.id+'-'+n]).map(n=>`<div class="ph" data-photo="${s.id}-${n}"></div>`).join('')}</div>`:''}
   <h2>Preguntas frecuentes</h2>${s.faq.map(([q,a])=>`<details class="fq"><summary>${q}</summary><p>${a}</p></details>`).join('')}
   <p class="note">Información orientativa. En la primera visita valoramos tu caso concreto. Texto de ejemplo pendiente de revisión por Silvia.</p>
  </div>
