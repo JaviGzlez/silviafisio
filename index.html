@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silvia Navarro Fisioterapia</title>
+<meta name="description" content="Fisioterapia en Jerez: ciatalgias, lumbalgias, problemas musculares, lesiones deportivas y drenaje linfático. Reserva tu cita online.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ================= WEB PÚBLICA ================= -->
+<div id="pub">
+<nav class="nav"><div class="w">
+ <a class="logo" href="#inicio"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="106" r="84"/><rect x="34" y="38" width="132" height="140" rx="2" opacity=".45"/><circle cx="100" cy="52" r="12"/><path d="M100 64v56M36 82h128M44 54l56 20 56-20M100 120l-12 58M100 120l12 58M100 120l-46 46M100 120l46 46"/></svg><span><b>Silvia Navarro</b>Fisioterapia</span></a>
+ <div class="lk"><a class="h" href="#tratamientos">Tratamientos</a><a class="h" href="#centro">El centro</a><a class="h" href="#contacto">Contacto</a><a href="#panel">Profesionales</a></div>
+ <a class="btn s" href="#reservar">Reservar</a>
+</div></nav>
+
+<header class="hero w">
+ <p style="font:600 30px/1 Caveat,cursive;color:var(--sep);margin-bottom:10px">Silvia Navarro · Fisioterapeuta</p>
+ <h1>Vuelve a moverte<br>sin dolor.</h1>
+ <p class="sub">Fisioterapia en Jerez para ciática, lumbalgia, lesiones deportivas y drenaje linfático. Reserva tu cita en segundos.</p>
+ <div class="cta"><a class="btn" href="#reservar">Reservar cita</a><a class="btn g" href="#tratamientos">Ver tratamientos</a></div>
+ <div class="ph" data-photo="hero"></div>
+</header>
+
+<section class="band" id="tratamientos"><div class="w">
+ <div class="hd"><h2>Tratamientos.</h2><p>Cada sesión empieza por entender qué te pasa. Después, un plan hecho para ti.</p></div>
+ <div class="tr" id="trs"></div>
+</div></section>
+
+<!-- Reserva -->
+<section class="band alt" id="reservar"><div class="w bk">
+ <div>
+  <h2>Reserva en segundos.</h2>
+  <p style="font-size:21px;color:var(--mute);margin-top:14px">Sin crear cuentas ni recordar contraseñas.</p>
+  <div class="steps"><div><b>1</b>Elige tratamiento, día y hora.</div><div><b>2</b>Recibes la confirmación por email.</div><div><b>3</b>48 horas antes te recordamos la cita por WhatsApp.</div></div>
+  <p class="tiny" style="margin-top:28px">¿No hay hueco que te venga bien? Apúntate a la lista de espera y te avisamos en cuanto se libere uno.</p>
+ </div>
+ <form class="fm" id="bkf" novalidate></form>
+</div></section>
+
+<section class="band" id="centro"><div class="w">
+ <div class="hd"><h2>Un centro tranquilo,<br>cerca de casa.</h2><p>Atención personal con Silvia y su equipo, en una consulta pensada para que estés cómodo desde que entras.</p></div>
+ <div class="ct" id="contacto">
+  <div class="ph" data-photo="centro"></div>
+  <div class="ci">
+   <div class="r"><b>Dirección</b>C/ William Shakespeare, Residencial Janamar 2, E3 Bajo B, Jerez</div>
+   <div class="r"><b>Teléfono y WhatsApp</b>653 784 733</div>
+   <div class="r"><b>Horario</b>Lunes a viernes · 9:00 – 14:00 y 16:00 – 20:00</div>
+   <div><a class="btn" href="#reservar">Reservar cita</a></div>
+  </div>
+ </div>
+</div></section>
+<footer><div class="w"><span>© Silvia Navarro · Fisioterapia · Jerez</span><span><a href="#panel">Acceso profesionales</a> · Aviso legal · Privacidad</span></div></footer>
+</div>
+
+<!-- ================= PANEL INTERNO ================= -->
+<div id="pan" hidden>
+<div class="login" id="login">
+ <div class="bx">
+  <div class="logo"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="106" r="84"/><rect x="34" y="38" width="132" height="140" rx="2" opacity=".45"/><circle cx="100" cy="52" r="12"/><path d="M100 64v56M36 82h128M44 54l56 20 56-20M100 120l-12 58M100 120l12 58M100 120l-46 46M100 120l46 46"/></svg><span><b>Silvia Navarro</b>Fisioterapia</span></div>
+  <h2>Panel privado</h2>
+  <p class="tiny">Prototipo: elige con qué perfil entrar. En la versión real, acceso con usuario, contraseña y verificación en dos pasos.</p>
+  <button class="btn" data-act="login" data-u="s">Entrar como Silvia</button>
+  <button class="btn q" data-act="login" data-u="c">Entrar como colaborador</button>
+  <p style="margin-top:22px"><a href="#inicio">← Volver a la web</a></p>
+ </div>
+</div>
+<div id="app" hidden>
+ <div class="top"><div class="w"><a class="logo" href="#inicio"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="106" r="84"/><circle cx="100" cy="52" r="12"/><path d="M100 64v56M36 82h128M44 54l56 20 56-20M100 120l-12 58M100 120l12 58M100 120l-46 46M100 120l46 46"/></svg><span><b>Silvia Navarro</b>Panel</span></a><div class="u"><span id="who"></span><button class="btn q s" data-act="logout">Salir</button></div></div></div>
+ <nav class="tabs" id="tabs"></nav>
+ <main class="main" id="view"></main>
+</div>
+</div>
+
+<!-- Modal -->
+<div class="ov" id="ov" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+
+<!-- Estilos de vistas del panel -->
+
+<script src="js/app.js"></script>
+</body>
+</html>
