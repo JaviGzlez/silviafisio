@@ -1,6 +1,6 @@
 // Silvia Navarro Fisioterapia — prototipo (datos de ejemplo en localStorage)
 {
-const K='silvia-fisio-demo-v5';
+const K='silvia-fisio-demo-v6';
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -23,11 +23,41 @@ const first=n=>String(n).split(' ')[0];
 const $=id=>document.getElementById(id);
 
 const SERV=[
- {id:'ciat',name:'Ciatalgias',txt:'Alivio del dolor que baja por la pierna con terapia manual, ejercicio y pautas para el día a día.',ic:'<circle cx="12" cy="4" r="2"/><path d="M12 6.5v6.5l-2 8M12 13l2 8M8 9.5l4-1 4 1"/><path d="M13.2 14.5l1 3.5" stroke-dasharray="1.2 1.8"/>'},
- {id:'lumb',name:'Lumbalgias',txt:'Tratamiento del dolor lumbar agudo o crónico para recuperar movilidad y seguridad al moverte.',ic:'<path d="M12 2v20"/><rect x="9" y="3.5" width="6" height="3" rx="1"/><rect x="9" y="8.5" width="6" height="3" rx="1"/><rect x="9" y="13.5" width="6" height="3" rx="1"/><rect x="9" y="18.5" width="6" height="2.5" rx="1"/>'},
- {id:'musc',name:'Problemas musculares',txt:'Contracturas, sobrecargas y tensión cervical. Masaje terapéutico y liberación miofascial.',ic:'<path d="M4 19c1.5-5.5 4.5-8 8-8 1.8 0 3-1.6 3-4h3.5c0 4-1.8 7-4.5 8 .8 2.4-.5 4-3 4z"/>'},
- {id:'dep',name:'Lesiones deportivas',txt:'Esguinces, roturas fibrilares y tendinopatías. Readaptación para volver a entrenar con garantías.',ic:'<circle cx="15" cy="4" r="2"/><path d="M13.5 7l-3 5 4 2.2V21M10.5 12l-4 3M13.5 7l3.5 3 3-1"/>'},
- {id:'dren',name:'Drenaje linfático',txt:'Técnica manual suave que favorece la circulación y reduce la retención de líquidos.',ic:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>'}
+ {id:'ciat',slug:'ciatica',name:'Ciatalgias',title:'Ciática (ciatalgia)',txt:'Alivio del dolor que baja por la pierna con terapia manual, ejercicio y pautas para el día a día.',ic:'<circle cx="12" cy="4" r="2"/><path d="M12 6.5v6.5l-2 8M12 13l2 8M8 9.5l4-1 4 1"/><path d="M13.2 14.5l1 3.5" stroke-dasharray="1.2 1.8"/>',
+  lead:'Ese dolor que empieza en la zona lumbar o el glúteo y baja por la pierna. Te ayudamos a entender de dónde viene y a recuperar tu día a día.',
+  que:['La ciatalgia es el dolor que sigue el recorrido del nervio ciático, desde la parte baja de la espalda y el glúteo hacia la pierna, a veces hasta el pie.','Suele aparecer cuando el nervio está irritado o comprimido, por ejemplo por una protrusión o hernia discal o por tensión de la musculatura profunda del glúteo. Cada caso es distinto, por eso empezamos siempre por una valoración.'],
+  sx:['Dolor que baja por el glúteo y la pierna','Hormigueo o sensación de corriente','Empeora al estar mucho rato sentado','Rigidez al levantarse por la mañana','Dolor al toser o estornudar'],
+  steps:[['Valoración','Historia, exploración de movilidad, fuerza y sensibilidad para saber qué está irritando el nervio.'],['Alivio del dolor','Terapia manual y técnicas de movilización neural adaptadas a cómo estés ese día.'],['Ejercicio terapéutico','Ejercicios progresivos para ganar movilidad y fuerza en la zona lumbar, cadera y pierna.'],['Pautas para casa','Cómo sentarte, moverte y dormir, y qué ejercicios hacer entre sesiones.']],
+  alert:'Si notas pérdida de fuerza importante en la pierna, adormecimiento en la zona genital o cambios al orinar, acude a urgencias.',
+  faq:[['¿Necesito una resonancia para venir?','No es imprescindible. Si ya tienes informes o pruebas, tráelos a la primera visita.'],['¿Cuántas sesiones necesitaré?','Depende de cada caso. En la valoración te explicamos el plan y cómo iremos revisando tu evolución.'],['¿Es mejor hacer reposo?','En general se recomienda mantenerse activo dentro de lo que el dolor permita. Te diremos qué te conviene a ti.']]},
+ {id:'lumb',slug:'lumbalgia',name:'Lumbalgias',title:'Lumbalgia',txt:'Tratamiento del dolor lumbar agudo o crónico para recuperar movilidad y seguridad al moverte.',ic:'<path d="M12 2v20"/><rect x="9" y="3.5" width="6" height="3" rx="1"/><rect x="9" y="8.5" width="6" height="3" rx="1"/><rect x="9" y="13.5" width="6" height="3" rx="1"/><rect x="9" y="18.5" width="6" height="2.5" rx="1"/>',
+  lead:'El dolor en la parte baja de la espalda es de lo más habitual. Con un buen plan, la mayoría de personas mejora y vuelve a moverse con confianza.',
+  que:['La lumbalgia es el dolor en la zona baja de la espalda, entre las costillas y los glúteos. Puede aparecer de golpe tras un esfuerzo (aguda) o mantenerse en el tiempo (crónica, más de tres meses).','En muchos casos no hay una única causa clara: influyen la carga, la postura mantenida, el sedentarismo, el estrés o el descanso. Por eso el tratamiento combina alivio del dolor con movimiento.'],
+  sx:['Dolor o rigidez en la zona lumbar','Dificultad para agacharte o girarte','Dolor al levantarte tras estar sentado','Molestias que aumentan al final del día','Sensación de “espalda bloqueada”'],
+  steps:[['Valoración','Analizamos cómo te mueves, qué te duele y qué actividades te cuestan.'],['Terapia manual','Movilizaciones y técnicas de tejido blando para reducir el dolor y la rigidez.'],['Ejercicio y control','Ejercicios de movilidad, fuerza y control del tronco adaptados a tu nivel.'],['Prevención','Pautas para el trabajo, el deporte y el día a día para evitar recaídas.']],
+  alert:'Si el dolor lumbar viene con fiebre, pérdida de peso sin motivo, tras un golpe fuerte o con pérdida de fuerza, consulta primero con tu médico.',
+  faq:[['¿Me puedo mover con lumbalgia?','Sí, en general moverse ayuda. Te indicaremos qué movimientos hacer y cuáles evitar al principio.'],['¿Sirve si llevo años con dolor?','También tratamos dolor lumbar crónico, con un plan más centrado en ejercicio y hábitos.'],['¿Tengo que traer algo?','Ropa cómoda y, si los tienes, informes o pruebas previas.']]},
+ {id:'musc',slug:'problemas-musculares',name:'Problemas musculares',title:'Problemas musculares',txt:'Contracturas, sobrecargas y tensión cervical. Masaje terapéutico y liberación miofascial.',ic:'<path d="M4 19c1.5-5.5 4.5-8 8-8 1.8 0 3-1.6 3-4h3.5c0 4-1.8 7-4.5 8 .8 2.4-.5 4-3 4z"/>',
+  lead:'Contracturas, sobrecargas, cuello y hombros cargados. Soltamos la tensión y trabajamos para que no vuelva.',
+  que:['Los problemas musculares más frecuentes son las contracturas, las sobrecargas y el dolor miofascial: zonas del músculo tensas y doloridas que limitan el movimiento.','Suelen aparecer por posturas mantenidas, esfuerzos repetidos, estrés o falta de descanso. El cuello, los hombros y la espalda son las zonas que más se cargan.'],
+  sx:['Tensión en cuello y hombros','Puntos dolorosos al presionar','Dolor de cabeza de origen cervical','Rigidez al girar el cuello','Cansancio muscular persistente'],
+  steps:[['Valoración','Localizamos las zonas de tensión y lo que las está provocando.'],['Masaje terapéutico','Técnicas manuales y liberación miofascial para relajar el músculo.'],['Estiramiento y ejercicio','Ejercicios sencillos para mantener el músculo sano entre sesiones.'],['Hábitos','Consejos de postura, pausas y ergonomía para el trabajo y el hogar.']],
+  alert:'',
+  faq:[['¿Duele el masaje?','Puede molestar en zonas muy cargadas, pero siempre se adapta a lo que toleres.'],['¿Cada cuánto conviene venir?','Depende de tu caso; lo hablamos en la primera sesión.'],['¿Sirve para el dolor de cabeza?','Si tiene origen cervical o muscular, el tratamiento puede ayudar. Si es nuevo o intenso, consulta también con tu médico.']]},
+ {id:'dep',slug:'lesiones-deportivas',name:'Lesiones deportivas',title:'Lesiones deportivas',txt:'Esguinces, roturas fibrilares y tendinopatías. Readaptación para volver a entrenar con garantías.',ic:'<circle cx="15" cy="4" r="2"/><path d="M13.5 7l-3 5 4 2.2V21M10.5 12l-4 3M13.5 7l3.5 3 3-1"/>',
+  lead:'Esguinces, roturas, tendinopatías y sobrecargas. Te acompañamos desde la lesión hasta que vuelves a entrenar.',
+  que:['Las lesiones deportivas más habituales son los esguinces (sobre todo de tobillo), las roturas fibrilares, las tendinopatías y las sobrecargas por exceso de entrenamiento.','El objetivo no es solo que deje de doler, sino que vuelvas a tu deporte con fuerza y confianza, y reducir el riesgo de volver a lesionarte.'],
+  sx:['Dolor tras un gesto o un golpe','Inflamación o hematoma','Dolor al apoyar, correr o saltar','Pérdida de fuerza o de movilidad','Molestias que vuelven al entrenar'],
+  steps:[['Valoración','Vemos qué estructura está lesionada y en qué fase está.'],['Control del dolor','Terapia manual y cargas adaptadas para proteger sin inmovilizar de más.'],['Fuerza y movilidad','Ejercicio progresivo para recuperar la función de la zona.'],['Vuelta al deporte','Readaptación al gesto deportivo y criterios claros para volver a competir.']],
+  alert:'Si hay deformidad, no puedes apoyar nada o el dolor es muy intenso tras un golpe, acude primero a urgencias para descartar fractura.',
+  faq:[['¿Cuándo empiezo la fisioterapia tras la lesión?','Cuanto antes mejor en la mayoría de casos; te indicaremos qué hacer en cada fase.'],['¿Puedo seguir entrenando?','Muchas veces sí, adaptando la carga. Lo vemos en la valoración.'],['¿Trabajáis con deportistas de cualquier nivel?','Sí, desde quien empieza a correr hasta deportistas que compiten.']]},
+ {id:'dren',slug:'drenaje-linfatico',name:'Drenaje linfático',title:'Drenaje linfático manual',txt:'Técnica manual suave que favorece la circulación y reduce la retención de líquidos.',ic:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',
+  lead:'Una técnica manual suave y rítmica que ayuda a tu cuerpo a eliminar el exceso de líquidos.',
+  que:['El drenaje linfático manual es una técnica de masaje muy suave, con movimientos lentos y rítmicos, que estimula el sistema linfático para favorecer la eliminación de líquidos.','Se utiliza para la retención de líquidos y la sensación de piernas cansadas, y también tras algunas cirugías o en casos de linfedema, en estos últimos siempre con indicación médica.'],
+  sx:['Retención de líquidos','Piernas cansadas o pesadas','Hinchazón tras una cirugía (con indicación médica)','Linfedema (coordinado con tu médico)','Sensación de hinchazón en tobillos'],
+  steps:[['Valoración','Revisamos tu historia y comprobamos que no haya contraindicaciones.'],['Sesión de drenaje','Maniobras suaves y rítmicas siguiendo el recorrido linfático.'],['Recomendaciones','Pautas de movimiento, hidratación y, si procede, prendas de compresión.'],['Seguimiento','Ajustamos la frecuencia de las sesiones según tu respuesta.']],
+  alert:'No está indicado con infecciones agudas, trombosis o problemas cardiacos sin controlar. Si tienes dudas, coméntalo con tu médico antes de reservar.',
+  faq:[['¿Es doloroso?','No, es una técnica muy suave y relajante.'],['¿Sirve después de una operación?','En muchos casos sí, siempre que tu médico lo indique.'],['¿Cuánto dura el efecto?','Depende del motivo; lo valoramos contigo para marcar la frecuencia adecuada.']]}
 ];
 const svcName=id=>(SERV.find(s=>s.id===id)||{}).name||'Fisioterapia';
 const ICON=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -35,6 +65,7 @@ const ICON=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 // Ilustraciones para los huecos sin foto (se sustituyen por fotos reales desde el panel)
 const ART={
  hero:'<img class="vit" src="img/vitruvio.webp" alt="Hombre de Vitruvio, de Leonardo da Vinci">',
+ blog:'<svg class="art" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="40" y="40" width="120" height="120" rx="10"/><path d="M62 80h76M62 104h76M62 128h46"/></svg>',
  silvia:'<svg class="art" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="100" cy="72" r="34"/><path d="M36 186c6-40 32-62 64-62s58 22 64 62"/></svg>',
  ciat:'<svg class="art" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="100" cy="30" r="14"/><path d="M100 44v62M100 106l-18 80M100 106l18 80"/><path d="M100 104c-6 20-12 50-16 76" stroke-dasharray="4 7" opacity=".7"/><path d="M70 62l30 8 30-8"/></svg>',
  lumb:'<svg class="art" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M100 20c-10 30-14 60-6 90s10 50 6 70"/>'+[0,1,2,3,4,5,6].map(i=>`<rect x="${82-(i>3?6:0)}" y="${28+i*21}" width="36" height="14" rx="5"/>`).join('')+'<circle cx="100" cy="134" r="30" opacity=".4"/></svg>',
@@ -60,7 +91,11 @@ function seed(){
  return{cfg,pros:{s:'Silvia Navarro',c:'Colaborador'},patients,appts,
   wait:[{id:uid(),pid:'p3',svc:'musc',when:'Viernes por la mañana'},{id:uid(),pid:'p6',svc:'dep',when:'Tardes, cualquier día'}],
   blocks:[...fest.map(d=>({id:uid(),from:d,to:d,pro:'all',reason:'Festivo'})),{id:uid(),from:ymd(addD(today,24)),to:ymd(addD(today,28)),pro:'s',reason:'Vacaciones'}],
-  auto:{conf:true,rem:true,wait:true},msgs:[],photos:{},gcal:{on:false,email:'',ev:[]},
+  auto:{conf:true,rem:true,wait:true},blog:[
+  {id:'b1',slug:'ciatica-cuando-acudir-al-fisioterapeuta',pub:true,date:ymd(addD(today,-6)),title:'Ciática: qué es y cuándo acudir al fisioterapeuta',excerpt:'Por qué duele la pierna si el problema está en la espalda, y qué puedes hacer desde el primer día.',body:'La ciática es el dolor que sigue el recorrido del nervio ciático, desde la zona lumbar o el glúteo hacia la pierna. Muchas personas se sorprenden de que les duela la pierna cuando el origen está en la espalda.\n\n## ¿Por qué aparece?\n\nLo más habitual es que el nervio se irrite por una protrusión o hernia discal, aunque también puede influir la musculatura profunda del glúteo. Cada caso es diferente.\n\n## Qué puedes hacer\n\nMantenerte activo dentro de lo que el dolor permita suele ayudar más que el reposo absoluto. Evita estar mucho tiempo en la misma postura y alterna sentado, de pie y caminando.\n\n## Cuándo pedir cita\n\nSi el dolor dura más de unos días, te despierta por la noche o te impide hacer vida normal, una valoración te ayudará a saber qué está pasando y cómo tratarlo. Si notas pérdida de fuerza importante o cambios al orinar, acude a urgencias.'},
+  {id:'b2',slug:'cuidar-la-espalda-si-trabajas-sentado',pub:true,date:ymd(addD(today,-15)),title:'5 hábitos para cuidar tu espalda si trabajas sentado',excerpt:'Pequeños cambios en tu jornada que marcan la diferencia en la zona lumbar y el cuello.',body:'Pasar muchas horas sentado no es malo por sí mismo, lo que cansa a la espalda es estar mucho tiempo sin moverse.\n\n## 1. Levántate cada 30-45 minutos\n\nUn paseo corto, ir a por agua o hacer una llamada de pie ya ayuda.\n\n## 2. Pantalla a la altura de los ojos\n\nAsí evitas adelantar la cabeza y cargar el cuello.\n\n## 3. Apoya bien los pies\n\nPies apoyados en el suelo o en un reposapiés, y la espalda apoyada en el respaldo.\n\n## 4. Muévete al final del día\n\nCaminar, nadar o hacer ejercicio de fuerza compensa las horas de silla.\n\n## 5. No esperes a que duela mucho\n\nSi las molestias se repiten, consúltalo: es más fácil corregirlas al principio.'},
+  {id:'b3',slug:'drenaje-linfatico-para-que-sirve',pub:true,date:ymd(addD(today,-27)),title:'Drenaje linfático manual: para qué sirve y para quién es',excerpt:'Una técnica suave que ayuda con la retención de líquidos y las piernas cansadas.',body:'El drenaje linfático manual es una técnica de masaje muy suave y rítmica que estimula el sistema linfático para favorecer la eliminación de líquidos.\n\n## ¿Para quién está indicado?\n\nPara personas con retención de líquidos o sensación de piernas pesadas, y también tras algunas cirugías o en casos de linfedema, en estos casos siempre con indicación médica.\n\n## ¿Cuándo no se recomienda?\n\nNo está indicado si hay una infección aguda, una trombosis o problemas cardiacos sin controlar. Ante la duda, consúltalo con tu médico.\n\n## ¿Cómo es una sesión?\n\nEs una sesión relajante, sin dolor. Al terminar te daremos pautas de movimiento e hidratación para mantener el efecto.'}
+ ],msgs:[],photos:{},gcal:{on:false,email:'',ev:[]},
   log:[{ts:Date.now()-3600e3*20,who:'s',act:'Inició sesión'},{ts:Date.now()-3600e3*19,who:'s',act:'Consultó la ficha de María García'},{ts:Date.now()-3600e3*5,who:'c',act:'Añadió nota clínica a Luis Pérez'}]};
 }
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
@@ -88,29 +123,76 @@ const T_WAIT=(p,a)=>`Hola, ${first(p.name)}. Ha quedado libre una cita que encaj
 function hoursText(){const g=[];ORD.forEach(d=>{const w=S.cfg.week[d];if(!w.on)return;const k=w.r.filter(x=>x[0]&&x[1]).map(([a,b])=>`${a}–${b}`).join(' y ');const l=g[g.length-1];if(l&&l.k===k&&ORD.indexOf(l.e)+1===ORD.indexOf(d))l.e=d;else g.push({s:d,e:d,k})});return g.map(x=>`${DC[x.s]}${x.s!==x.e?'–'+DC[x.e]:''} · ${x.k}`).join('<br>')||'Consultar'}
 
 // ---------- Fotos ----------
-function paintPhotos(){document.querySelectorAll('[data-photo]').forEach(el=>{const k=el.dataset.photo,src=S.photos[k];el.querySelectorAll(':scope>img,:scope>.art,:scope>.tag').forEach(n=>n.remove());el.insertAdjacentHTML('afterbegin',src?`<img alt="" src="${esc(src)}">`:(ART[k]||'')+(el.closest('#pub')&&k!=='hero'?'<span class="tag">Foto pendiente</span>':''))})}
+function paintPhotos(){document.querySelectorAll('[data-photo]').forEach(el=>{const k=el.dataset.photo,src=S.photos[k];el.querySelectorAll(':scope>img,:scope>.art,:scope>.tag').forEach(n=>n.remove());el.insertAdjacentHTML('afterbegin',src?`<img alt="" src="${esc(src)}">`:(ART[k]||ART[k.split('-')[0]]||(k.startsWith('blog-')?ART.blog:'')||'')+(el.closest('#pub')&&k!=='hero'?'<span class="tag">Foto pendiente</span>':''))})}
 
 // ---------- Web pública ----------
+const svcBySlug=s=>SERV.find(x=>x.slug===s);
+const posts=()=>S.blog.filter(b=>b.pub).sort((a,b)=>b.date.localeCompare(a.date));
+const postBySlug=s=>S.blog.find(b=>b.slug===s&&b.pub);
+const fD=s=>{const d=parse(s);return `${d.getDate()} ${MES[d.getMonth()].slice(0,3)} ${d.getFullYear()}`};
+const paras=t=>String(t||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.startsWith('## ')?`<h2>${esc(x.slice(3))}</h2>`:`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join('');
+const bcard=b=>`<a class="bc" href="#${esc(b.slug)}"><div class="ph" data-photo="blog-${esc(b.id)}"></div><div class="tx"><time>${fD(b.date)}</time><h3>${esc(b.title)}</h3><p>${esc(b.excerpt)}</p><div class="ft">Leer artículo →</div></div></a>`;
 function renderPubStatic(){
- $('icons').innerHTML=SERV.map(s=>`<a href="#reservar" data-act="pick" data-s="${s.id}">${ICON(s.ic)}${s.name}</a>`).join('')+`<a href="#reservar">${ICON('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>')}Reservar cita</a>`;
- $('trs').innerHTML=SERV.map(s=>`<a class="tc" href="#reservar" data-act="pick" data-s="${s.id}"><div class="ph" data-photo="${s.id}"><span class="bd">Sesión · ${S.cfg.dur} min</span></div><div class="tx"><h3>${s.name}</h3><p>${s.txt}</p><div class="ft">Reservar <span aria-hidden="true">→</span></div></div></a>`).join('');
- $('ftr').innerHTML=SERV.map(s=>`<li><a href="#tratamientos">${s.name}</a></li>`).join('');
+ $('icons').innerHTML=SERV.map(s=>`<a href="#${s.slug}">${ICON(s.ic)}${s.name}</a>`).join('')+`<a href="#reservar">${ICON('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>')}Reservar cita</a>`;
+ $('trs').innerHTML=SERV.map(s=>`<a class="tc" href="#${s.slug}"><div class="ph" data-photo="${s.id}"></div><div class="tx"><h3>${s.name}</h3><p>${s.txt}</p><div class="ft">Ver tratamiento <span aria-hidden="true">→</span></div></div></a>`).join('');
+ $('ftr').innerHTML=SERV.map(s=>`<li><a href="#${s.slug}">${s.name}</a></li>`).join('');
  $('hrs').innerHTML=hoursText();
+ const ps=posts();
+ $('bhome').innerHTML=ps.slice(0,3).map(bcard).join('')||'<p class="tiny">Pronto publicaremos los primeros artículos.</p>';
+ $('fblog').innerHTML=ps.slice(0,2).map(b=>`<a href="#${esc(b.slug)}"><div class="ph" data-photo="blog-${esc(b.id)}"></div><span>${esc(b.title)}<small>${fD(b.date)}</small></span></a>`).join('');
 }
-const bk={svc:'',date:'',time:'',done:null,wait:false};
-const days=()=>{const o=[];for(let i=0;o.length<15&&i<60;i++){const ds=ymd(addD(today,i));if(!closed(ds))o.push(ds)}return o};
+function renderTreat(s){
+ const others=SERV.filter(x=>x!==s);
+ $('tpage').innerHTML=`<div class="w"><p class="crumb"><a href="#inicio">Inicio</a> › <a href="#tratamientos">Tratamientos</a> › ${s.name}</p>
+ <div class="thero"><div><h1>${s.title}</h1><p class="lead">${s.lead}</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#reservar" data-act="pick" data-s="${s.id}">${ICON('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>')}Reservar cita</a><button type="button" class="btn g" data-act="goto" data-id="como-${s.slug}">Cómo lo tratamos</button></div></div><div class="ph" data-photo="${s.id}"></div></div>
+ <div class="tbody"><div>
+  <h2>¿Qué es?</h2>${s.que.map(x=>`<p>${x}</p>`).join('')}
+  <h2>Síntomas habituales</h2><ul class="sx">${s.sx.map(x=>`<li>${x}</li>`).join('')}</ul>
+  ${s.alert?`<div class="alert"><b>Importante.</b> ${s.alert}</div>`:''}
+  <h2 id="como-${s.slug}">Cómo lo tratamos</h2><div class="st">${s.steps.map(([t,d])=>`<div><span><b>${t}</b><p>${d}</p></span></div>`).join('')}</div>
+  <div class="gal"><div class="ph" data-photo="${s.id}-2"></div><div class="ph" data-photo="${s.id}-3"></div></div>
+  <h2>Preguntas frecuentes</h2>${s.faq.map(([q,a])=>`<details class="fq"><summary>${q}</summary><p>${a}</p></details>`).join('')}
+  <p class="note">Información orientativa. En la primera visita valoramos tu caso concreto. Texto de ejemplo pendiente de revisión por Silvia.</p>
+ </div>
+ <aside class="side"><h3>Reserva tu cita</h3><p>Elige día y hora en el calendario y recibe la confirmación por email al momento.</p><a class="btn wh" href="#reservar" data-act="pick" data-s="${s.id}">Reservar ${s.name.toLowerCase()}</a>
+  <div class="more"><h4 style="color:#9fb0c0">Otros tratamientos</h4><ul>${others.map(o=>`<li><a href="#${o.slug}">${o.name} →</a></li>`).join('')}</ul></div></aside>
+ </div></div>`;
+}
+function renderBlogList(){
+ $('bpage').innerHTML=`<div class="w"><p class="crumb"><a href="#inicio">Inicio</a> › Blog</p><div class="sh" style="margin-top:18px"><div><h1 style="font-size:clamp(34px,4.6vw,52px)">Blog</h1><p>Consejos de fisioterapia para cuidarte entre sesión y sesión.</p></div></div><div class="bcards" style="padding-bottom:72px">${posts().map(bcard).join('')||'<p class="tiny">Todavía no hay artículos.</p>'}</div></div>`;
+}
+function renderPost(b){
+ const more=posts().filter(x=>x!==b).slice(0,2);
+ $('bpage').innerHTML=`<div class="w"><article class="art2"><p class="crumb" style="padding-top:16px"><a href="#inicio">Inicio</a> › <a href="#blog">Blog</a></p><time class="tiny">${fD(b.date)}</time><h1>${esc(b.title)}</h1><p style="color:var(--mute)">${esc(b.excerpt)}</p><div class="ph" data-photo="blog-${esc(b.id)}"></div>${paras(b.body)}
+ <div class="side" style="position:static;margin-top:34px"><h3>¿Te identificas con esto?</h3><p>Reserva una valoración y vemos tu caso.</p><a class="btn wh" href="#reservar">Reservar cita</a></div>
+ ${more.length?`<h2>Más artículos</h2><div class="bcards">${more.map(bcard).join('')}</div>`:''}</article></div>`;
+}
+const bk={svc:'',date:'',time:'',done:null,wait:false,mon:''};
 const slotsFor=ds=>slotsOf(ds).map(t=>({t,ok:!pastSlot(ds,t)&&!!freePro(ds,t)}));
+const hasFree=ds=>ds>=T&&!closed(ds)&&slotsFor(ds).some(s=>s.ok);
+const MAXM=3;
+function firstFree(){for(let i=0;i<92;i++){const ds=ymd(addD(today,i));if(hasFree(ds))return ds}return''}
+function calHTML(){
+ const base=new Date(today.getFullYear(),today.getMonth(),1);
+ if(!bk.mon)bk.mon=ymd(bk.date?new Date(parse(bk.date).getFullYear(),parse(bk.date).getMonth(),1):base);
+ const m=parse(bk.mon),off=(m.getDay()+6)%7,nd=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+ const idx=(m.getFullYear()-base.getFullYear())*12+m.getMonth()-base.getMonth();
+ let cells='';for(let i=0;i<off;i++)cells+='<span></span>';
+ for(let d=1;d<=nd;d++){const ds=ymd(new Date(m.getFullYear(),m.getMonth(),d)),av=hasFree(ds);
+  cells+=`<button type="button" class="d ${av?'av':''} ${bk.date===ds?'sel':''} ${ds===T?'td':''}" ${av?`data-act="day" data-d="${ds}"`:'disabled'} aria-label="${esc(fL(ds))}${av?'':' sin huecos'}" aria-pressed="${bk.date===ds}">${d}</button>`}
+ return `<div class="cal"><div class="ch"><button type="button" data-act="mon" data-n="-1" ${idx<=0?'disabled':''} aria-label="Mes anterior">‹</button><b>${MES[m.getMonth()]} ${m.getFullYear()}</b><button type="button" data-act="mon" data-n="1" ${idx>=MAXM-1?'disabled':''} aria-label="Mes siguiente">›</button></div>
+ <div class="gd">${['L','M','X','J','V','S','D'].map(x=>`<span class="wd">${x}</span>`).join('')}${cells}</div><div class="lg3"><span><i></i>Días con citas libres</span><span>Toca un día para ver las horas</span></div></div>`;
+}
 function renderBk(){
  const f=$('bkf');
- if(bk.done){const{p,a,linked}=bk.done;f.innerHTML=`<div class="ok"><div class="ci"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>${bk.wait?'Estás en la lista de espera':'Cita reservada'}</h3><p class="tiny" style="margin-top:6px">${bk.wait?`Te avisaremos por WhatsApp cuando se libere un hueco de ${esc(svcName(a.svc))}.`:`${esc(svcName(a.svc))} · ${esc(fL(a.date))} · ${a.time} h`}</p>${bk.wait?'':`<div class="mail"><div class="tiny">Email que recibe el paciente</div>${esc(T_CONF(p,a)).replace(/\n/g,'<br>')}</div>`}<p class="tiny" style="margin-top:10px">Dos días antes te llegará un recordatorio por ${bk.done.p.wa===false?'email':'WhatsApp y email'} para confirmarla.</p><p class="tiny" style="margin-top:6px">${linked?'Ya tenías ficha: la cita se ha añadido a tu historial.':'Se ha creado tu ficha de paciente automáticamente.'}</p><button type="button" class="btn g" style="margin-top:18px" data-act="bkreset">Hacer otra reserva</button></div>`;return}
- const ds=days();if(!bk.date||!ds.includes(bk.date))bk.date=ds.find(d=>slotsFor(d).some(s=>s.ok))||ds[0];
- const sl=bk.date?slotsFor(bk.date):[],none=!sl.some(s=>s.ok);
- f.innerHTML=`<h3>Reserva tu cita</h3><p class="tiny">Sesiones de ${S.cfg.dur} minutos · Confirmación por email al momento</p>
- <div class="k">Tratamiento</div><div class="chips">${SERV.map(s=>`<button type="button" class="chip" aria-pressed="${bk.svc===s.id}" data-act="svc" data-s="${s.id}">${s.name}</button>`).join('')}</div>
- <div class="k">Día</div><div class="days">${ds.map(d=>{const x=parse(d);return`<button type="button" class="chip" aria-pressed="${bk.date===d}" data-act="day" data-d="${d}"><small>${DC[x.getDay()]}</small>${x.getDate()}<small>${MES[x.getMonth()].slice(0,3)}</small></button>`}).join('')}</div>
- ${bk.date?`<div class="k">Hora · ${esc(fL(bk.date))}</div><div class="chips tm">${sl.map(s=>`<button type="button" class="chip" aria-pressed="${bk.time===s.t}" data-act="time" data-t="${s.t}" ${s.ok?'':'disabled'}>${s.t}</button>`).join('')}</div>`:''}
- ${none?'<p class="tiny" style="margin-top:10px">Este día está completo. Puedes apuntarte a la lista de espera.</p>':''}
- <div class="k">Tus datos</div>
+ if(bk.done){const{p,a,linked}=bk.done;f.innerHTML=`<div class="ok"><div class="ci"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>${bk.wait?'Estás en la lista de espera':'Cita reservada'}</h3><p class="tiny" style="margin-top:6px">${bk.wait?`Te avisaremos cuando se libere un hueco de ${esc(svcName(a.svc))}.`:`${esc(svcName(a.svc))} · ${esc(fL(a.date))} · ${a.time} h`}</p>${bk.wait?'':`<div class="mail"><div class="tiny">Email que recibe el paciente</div>${esc(T_CONF(p,a)).replace(/\n/g,'<br>')}</div><p class="tiny" style="margin-top:10px">Dos días antes te llegará un recordatorio por ${p.wa===false?'email':'WhatsApp y email'} para confirmarla.</p>`}<p class="tiny" style="margin-top:6px">${linked?'Ya tenías ficha: la cita se ha añadido a tu historial.':'Se ha creado tu ficha de paciente automáticamente.'}</p><button type="button" class="btn g" style="margin-top:18px" data-act="bkreset">Hacer otra reserva</button></div>`;return}
+ if(!bk.date||bk.date<T||closed(bk.date)){bk.date=firstFree();bk.mon=''}
+ const sl=bk.date?slotsFor(bk.date).filter(s=>s.ok):[];
+ f.innerHTML=`<h3>Reserva tu cita</h3><p class="tiny">Confirmación por email al momento</p>
+ <div class="k">1. Tratamiento</div><div class="chips">${SERV.map(s=>`<button type="button" class="chip" aria-pressed="${bk.svc===s.id}" data-act="svc" data-s="${s.id}">${s.name}</button>`).join('')}</div>
+ <div class="k">2. Día</div>${calHTML()}
+ <div class="k">3. Hora${bk.date?` · ${esc(fL(bk.date))}`:''}</div>${sl.length?`<div class="chips tm">${sl.map(s=>`<button type="button" class="chip" aria-pressed="${bk.time===s.t}" data-act="time" data-t="${s.t}">${s.t}</button>`).join('')}</div>`:'<p class="tiny">No quedan horas libres ese día. Elige otro o apúntate a la lista de espera.</p>'}
+ <div class="k">4. Tus datos</div>
  <div class="g2"><div><label for="b_n">Nombre y apellidos</label><input id="b_n" autocomplete="name" required></div><div><label for="b_t">Móvil</label><input id="b_t" type="tel" autocomplete="tel" inputmode="tel" required></div>
  <div><label for="b_e">Email</label><input id="b_e" type="email" autocomplete="email" required></div><div><label for="b_b">Fecha de nacimiento</label><input id="b_b" type="date" required></div></div>
  <label class="ck"><input type="checkbox" id="b_wa" checked>Quiero recibir el recordatorio de mi cita también por WhatsApp.</label>
@@ -124,7 +206,7 @@ const restore=()=>fields.forEach(i=>{if($(i)&&draft[i])$(i).value=draft[i]});
 document.addEventListener('input',e=>{if(fields.includes(e.target.id))draft[e.target.id]=e.target.value});
 function readBk(needTime){
  const v=Object.fromEntries(fields.map(i=>[i,($(i).value||'').trim()]));let er='';
- if(!bk.svc)er='Elige un tratamiento.';else if(needTime&&!bk.time)er='Elige una hora.';else if(!v.b_n||normTel(v.b_t).length<9||!/\S+@\S+\.\S+/.test(v.b_e)||!v.b_b)er='Completa nombre, móvil, email y fecha de nacimiento.';
+ if(!bk.svc)er='Elige un tratamiento.';else if(needTime&&!bk.time)er='Elige día y hora.';else if(!v.b_n||normTel(v.b_t).length<9||!/\S+@\S+\.\S+/.test(v.b_e)||!v.b_b)er='Completa nombre, móvil, email y fecha de nacimiento.';
  if(er){$('b_err').textContent=er;$('b_err').hidden=false;return null}
  // Vincula a ficha existente: mismo móvil + misma fecha de nacimiento
  let p=S.patients.find(x=>normTel(x.phone)===normTel(v.b_t)&&x.birth===v.b_b),linked=!!p;
@@ -141,14 +223,14 @@ $('bkf').addEventListener('submit',e=>{e.preventDefault();const r=readBk(true);i
 // ---------- Panel ----------
 const W0=(today.getDay()===0||today.getDay()===6)?1:0;
 let U=null,tab='agenda',wk=W0,fPro='all',sel=null,q='',hEdit=null;
-const TABS=[['agenda','Agenda'],['pacientes','Pacientes'],['horario','Horario y vacaciones'],['espera','Lista de espera'],['mensajes','Mensajes'],['google','Google Calendar'],['web','Fotos de la web'],['ajustes','Ajustes'],['registro','Registro de accesos']];
+const TABS=[['agenda','Agenda'],['pacientes','Pacientes'],['horario','Horario y vacaciones'],['espera','Lista de espera'],['mensajes','Mensajes'],['google','Google Calendar'],['blog','Blog'],['web','Fotos de la web'],['ajustes','Ajustes'],['registro','Registro de accesos']];
 const can=t=>U==='s'||['agenda','pacientes'].includes(t);
 function renderPanel(){
  $('login').hidden=!!U;$('app').hidden=!U;if(!U)return;
  if(U==='s')autoRemind();
  $('who').textContent=S.pros[U]+(U==='s'?' · Administradora':' · Profesional');
  $('tabs').innerHTML=TABS.filter(([k])=>can(k)).map(([k,l])=>`<button data-act="tab" data-t="${k}" aria-current="${tab===k}">${l}</button>`).join('');
- ({agenda:vAgenda,pacientes:vPac,horario:vHor,espera:vWait,mensajes:vMsg,google:vG,web:vWeb,ajustes:vAj,registro:vLog})[tab]();
+ ({agenda:vAgenda,pacientes:vPac,horario:vHor,blog:vBlog,espera:vWait,mensajes:vMsg,google:vG,web:vWeb,ajustes:vAj,registro:vLog})[tab]();
 }
 const myAppts=()=>S.appts.filter(a=>U==='s'||a.pro===U);
 function vAgenda(){
@@ -266,12 +348,35 @@ function vG(){
  <div class="box"><h3>Exportar ahora</h3><p class="tiny" style="margin:6px 0 14px">Descarga las ${n} citas próximas en un archivo .ics e impórtalo en Google Calendar (Configuración → Importar y exportar).</p><button class="btn g" data-act="icsdl">Descargar citas (.ics)</button><p class="tiny" id="ics_msg" style="margin-top:10px"></p></div></div>
  <div class="box"><h3 style="margin-bottom:10px">Actividad de sincronización</h3>${g.ev.map(e=>`<div class="ev"><span class="tiny">${fTs(e.ts)}</span><span><b>${esc(e.kind)}</b> · ${esc(e.text)}</span></div>`).join('')||'<p class="tiny">Conecta la cuenta y prueba a crear, mover o cancelar una cita.</p>'}</div></div>`;
 }
+let bEd=null;
+function vBlog(){
+ const list=S.blog.slice().sort((a,b)=>b.date.localeCompare(a.date));
+ const e=bEd&&(bEd==='new'?{id:'',title:'',excerpt:'',body:'',date:T,pub:true}:S.blog.find(x=>x.id===bEd));
+ $('view').innerHTML=`<div class="ttl"><h2>Blog</h2><div class="sp"><button class="btn s" data-act="bnew">Nuevo artículo</button></div></div>
+ <div class="two"><div class="box">${list.map(b=>`<div class="row"><span><b>${esc(b.title)}</b><br><small class="tiny">${fS(b.date)} · ${b.pub?'Publicado':'Borrador'}</small></span><span style="display:flex;gap:8px"><button class="btn q s" data-act="bedit" data-id="${b.id}">Editar</button>${b.pub?`<a class="btn q s" href="#${esc(b.slug)}">Ver</a>`:''}</span></div>`).join('')||'<p class="tiny">Sin artículos.</p>'}</div>
+ ${e?`<form class="box" id="bfm"><h3>${e.id?'Editar artículo':'Nuevo artículo'}</h3>
+  <label for="bt_t">Título</label><input id="bt_t" value="${esc(e.title)}" required>
+  <div class="g2"><div><label for="bt_d">Fecha</label><input id="bt_d" type="date" value="${e.date}"></div><div><label for="bt_p">Estado</label><select id="bt_p"><option value="1" ${e.pub?'selected':''}>Publicado</option><option value="0" ${e.pub?'':'selected'}>Borrador</option></select></div></div>
+  <label for="bt_x">Resumen (sale en la tarjeta)</label><textarea id="bt_x" style="min-height:70px">${esc(e.excerpt)}</textarea>
+  <label for="bt_b">Texto</label><textarea id="bt_b" style="min-height:260px">${esc(e.body)}</textarea><p class="tiny">Separa párrafos con una línea en blanco. Para un subtítulo, empieza la línea con «## ».</p>
+  <label for="bt_i">Imagen</label>${e.id?`<div class="ph" data-photo="blog-${esc(e.id)}" style="aspect-ratio:16/9;border-radius:12px;margin-bottom:8px"></div>`:''}<input id="bt_i" type="file" accept="image/*">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn">Guardar</button><button class="btn q" type="button" data-act="bcancel">Cerrar</button>${e.id?`<button class="btn r" type="button" data-act="bdelpost" data-id="${e.id}">Borrar</button>`:''}</div></form>`:'<div class="box" style="text-align:center;padding:50px 20px"><h3>Elige un artículo o crea uno nuevo</h3><p class="tiny" style="margin-top:6px">Los 3 últimos salen en la portada y los 2 últimos en el pie de la web.</p></div>'}</div>`;
+ paintPhotos();
+ const fm=$('bfm');if(fm)fm.onsubmit=ev=>{ev.preventDefault();const t=$('bt_t').value.trim();if(!t)return;
+  let b=e.id?S.blog.find(x=>x.id===e.id):null;if(!b){b={id:'b'+uid()};S.blog.push(b)}
+  const slug=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||b.id;
+  const taken=new Set([...SERV.map(s=>s.slug),'inicio','tratamientos','reservar','blog','quien-soy','contacto','panel',...S.blog.filter(x=>x!==b).map(x=>x.slug)]);
+  Object.assign(b,{title:t,date:$('bt_d').value||T,pub:$('bt_p').value==='1',excerpt:$('bt_x').value.trim(),body:$('bt_b').value,slug:taken.has(slug)?slug+'-'+b.id:slug});
+  const f=$('bt_i').files[0];const done=()=>{log(`Guardó el artículo «${t}»`);save();bEd=b.id;renderPubStatic();vBlog()};
+  if(f)loadImg(f,u=>{S.photos['blog-'+b.id]=u;done()});else done()};
+}
+const loadImg=(f,cb)=>{const img=new Image(),rd=new FileReader();rd.onload=()=>{img.onload=()=>{const sc=Math.min(1,1600/img.width),c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};img.src=rd.result};rd.readAsDataURL(f)};
 function vWeb(){
- const K2=[['hero','Portada'],...SERV.map(s=>[s.id,s.name]),['silvia','Foto de Silvia']];
- $('view').innerHTML=`<div class="ttl"><h2>Fotos de la web</h2></div><div class="box"><p class="tiny">Sube fotos propias de cada tratamiento, de la portada y de Silvia. Se colocan en la web al momento. Mejor en horizontal y con buena luz.</p>
+ const K2=[['silvia','Foto de Silvia'],...SERV.flatMap(s=>[[s.id,s.name+' · principal'],[s.id+'-2',s.name+' · foto 2'],[s.id+'-3',s.name+' · foto 3']]),['hero','Portada (si no, sale el Vitruvio)']];
+ $('view').innerHTML=`<div class="ttl"><h2>Fotos de la web</h2></div><div class="box"><p class="tiny">Sube fotos de cada tratamiento (la principal sale en la tarjeta y arriba de su página; la 2 y la 3, en la galería), de Silvia y de la portada. Se colocan en la web al momento. Mejor en horizontal y con buena luz.</p>
  <div class="phs">${K2.map(([k,l])=>`<div><div class="ph" data-photo="${k}"></div><label for="ph_${k}">${l}</label><input id="ph_${k}" type="file" accept="image/*" data-ph="${k}" style="min-height:40px;font-size:13px;padding:6px">${S.photos[k]?`<button class="btn q s" style="margin-top:6px" data-act="phdel" data-k="${k}">Quitar</button>`:''}</div>`).join('')}</div></div>`;
  paintPhotos();
- document.querySelectorAll('[data-ph]').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const img=new Image(),rd=new FileReader();rd.onload=()=>{img.onload=()=>{const sc=Math.min(1,1600/img.width),c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.photos[inp.dataset.ph]=c.toDataURL('image/jpeg',.82);save();vWeb();paintPhotos()};img.src=rd.result};rd.readAsDataURL(f)});
+ document.querySelectorAll('[data-ph]').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;loadImg(f,u=>{S.photos[inp.dataset.ph]=u;save();vWeb()})});
 }
 function vAj(){
  $('view').innerHTML=`<div class="ttl"><h2>Ajustes</h2></div><div class="two">
@@ -320,6 +425,12 @@ document.addEventListener('click',e=>{
  const ap=id&&S.appts.find(a=>a.id===id);
  switch(A){
  case'pick':bk.svc=b.dataset.s;bk.done=null;renderBk();break;
+ case'goto':document.getElementById(id)?.scrollIntoView({behavior:'smooth'});break;
+ case'mon':{const m=parse(bk.mon);bk.mon=ymd(new Date(m.getFullYear(),m.getMonth()+Number(b.dataset.n),1));renderBk();break}
+ case'bnew':bEd='new';vBlog();break;
+ case'bedit':bEd=id;vBlog();break;
+ case'bcancel':bEd=null;vBlog();break;
+ case'bdelpost':S.blog=S.blog.filter(x=>x.id!==id);delete S.photos['blog-'+id];bEd=null;log('Borró un artículo del blog');save();renderPubStatic();vBlog();break;
  case'svc':bk.svc=b.dataset.s;renderBk();break;
  case'day':bk.date=b.dataset.d;bk.time='';renderBk();break;
  case'time':bk.time=b.dataset.t;renderBk();break;
@@ -368,7 +479,17 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.act==='auto'){S.auto[t.dataset.k]=t.checked;save()}});
 
 // ---------- Rutas ----------
-function route(){const h=location.hash.slice(1);const panel=h==='panel';$('pub').hidden=panel;$('pan').hidden=!panel;if(panel)renderPanel();else{paintPhotos();renderBk()}}
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));const panel=h==='panel';$('pub').hidden=panel;$('pan').hidden=!panel;
+ if(panel){renderPanel();return}
+ const s=svcBySlug(h),b=postBySlug(h),isBlog=h==='blog'||!!b;
+ $('home').hidden=!!s||isBlog;$('tpage').hidden=!s;$('bpage').hidden=!isBlog;
+ if(s)renderTreat(s);else if(h==='blog')renderBlogList();else if(b)renderPost(b);
+ const nk=s?'trat':isBlog?'blog':({tratamientos:'trat',reservar:'res','quien-soy':'qs',contacto:'ct'})[h]||'home';
+ document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('on',a.dataset.n===nk));
+ paintPhotos();renderBk();
+ if(s||isBlog||!h||h==='inicio')scrollTo(0,0);else{const el=document.getElementById(h);if(el)el.scrollIntoView()}
+}
 renderPubStatic();
 addEventListener('hashchange',route);route();
 }

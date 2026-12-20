@@ -31,12 +31,19 @@ Archivos en la **raíz del repo**. Vercel → importar repo → preset **Other**
 
 En el prototipo, el envío se simula al entrar al panel (pestaña Mensajes).
 
+## Páginas públicas
+
+- Portada (`#inicio`), una página por tratamiento (`#ciatica`, `#lumbalgia`, `#problemas-musculares`, `#lesiones-deportivas`, `#drenaje-linfatico`), blog (`#blog`) y cada artículo (`#<slug-del-artículo>`).
+- Reserva con calendario mensual: solo se marcan los días con huecos libres; al tocar un día salen las horas.
+- Los textos de los tratamientos son orientativos y deben revisarse con Silvia.
+
 ## Panel
 
 - Agenda semanal (2 profesionales), pacientes e historia clínica, lista de espera.
 - **Horario y vacaciones:** duración de cita (por defecto 30 min), días y tramos, vacaciones/festivos/cierres.
 - **Google Calendar:** conexión simulada + exportación .ics.
-- Fotos de la web, ajustes, registro de accesos. El colaborador solo ve sus citas y pacientes.
+- **Blog:** crear, editar, publicar/borrador y borrar artículos con imagen (los 3 últimos salen en la portada y los 2 últimos en el pie).
+- Fotos de la web (3 por tratamiento + Silvia + portada), ajustes, registro de accesos. El colaborador solo ve sus citas y pacientes.
 
 ## Pendiente para producción
 
