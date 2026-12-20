@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silvia Navarro Fisioterapia</title>
 <meta name="description" content="Fisioterapia en Jerez: ciatalgias, lumbalgias, problemas musculares, lesiones deportivas y drenaje linfático. Reserva tu cita online.">
-<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -15,7 +16,7 @@
 <!-- ================= WEB PÚBLICA ================= -->
 <div id="pub">
 <header class="nav"><div class="w">
- <a class="logo" href="#inicio" aria-label="Silvia Navarro Fisioterapia, inicio"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="106" r="84"/><rect x="34" y="38" width="132" height="140" rx="2" opacity=".45"/><circle cx="100" cy="52" r="12"/><path d="M100 64v56M36 82h128M44 54l56 20 56-20M100 120l-12 58M100 120l12 58M100 120l-46 46M100 120l46 46"/></svg><span><i>Silvia Navarro</i><b>Fisioterapia</b></span></a>
+ <a class="logo" href="#inicio" aria-label="Silvia Navarro Fisioterapia, inicio"><img class="mk" src="img/logo-vitruvio.png" alt=""><span><b>Silvia Navarro</b><i>Fisioterapeuta</i></span></a>
  <nav><a class="on" href="#inicio">Inicio</a><a href="#tratamientos">Tratamientos</a><a href="#reservar">Reservar cita</a><a href="#quien-soy">Quién soy</a><a href="#contacto">Contacto</a></nav>
  <a class="btn" href="#reservar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pedir cita</a>
 </div></header>
@@ -39,7 +40,7 @@
 <div class="tr"><div class="w">
  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p><b>Trato personal</b>y cercano</p></div>
  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>Citas cada media hora</b>mañana y tarde</p></div>
- <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/></svg><p><b>Recordatorio</b>por WhatsApp</p></div>
+ <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/></svg><p><b>Recordatorio 2 días antes</b>por WhatsApp y email</p></div>
  <span class="sc">Cuidamos cada cita</span>
 </div></div>
 
@@ -48,14 +49,14 @@
  <div>
   <h2>Reserva tu cita en segundos</h2>
   <p style="color:var(--mute);margin-top:10px">Sin crear cuentas ni recordar contraseñas.</p>
-  <div class="steps"><div><b>1</b>Elige tratamiento, día y hora.</div><div><b>2</b>Recibes la confirmación por email.</div><div><b>3</b>48 horas antes te lo recordamos por WhatsApp.</div></div>
+  <div class="steps"><div><b>1</b>Elige tratamiento, día y hora.</div><div><b>2</b>Recibes la confirmación por email.</div><div><b>3</b>2 días antes te recordamos la cita por WhatsApp y email para que la confirmes.</div></div>
  </div>
  <form class="fm" id="bkf" novalidate></form>
 </div></section>
 
 <section class="sec"><div class="w duo">
  <div class="dk"><small>¿No encuentras hueco?</small><h3>Apúntate a la lista de espera y te avisamos en cuanto se libere uno.</h3><a class="btn wh" href="#reservar" data-act="wantwait">Lista de espera</a></div>
- <div><small>¿Tienes dudas?</small><h3>Cuéntanos qué te pasa y te orientamos sobre el tratamiento.</h3><a class="btn" href="https://wa.me/34653784733?text=Hola%20Silvia%2C%20quer%C3%ADa%20hacerte%20una%20consulta." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div>
+ <div><small>¿Ya tienes cita?</small><h3>Dos días antes te la recordamos por WhatsApp y por email para que la confirmes o la cambies.</h3><a class="btn" href="#reservar">Reservar cita</a></div>
 </div></section>
 
 <section class="sec alt" id="quien-soy"><div class="w"><div class="qs">
@@ -71,29 +72,28 @@
  <div class="sh"><div><h2>Contacto</h2><p>Estamos en Jerez de la Frontera.</p></div></div>
  <div class="ct">
   <div><b>Dirección</b>C/ William Shakespeare, Residencial Janamar 2, E3 Bajo B, Jerez</div>
-  <div><b>Teléfono y WhatsApp</b>653 784 733</div>
+  <div><b>Teléfono</b>653 784 733</div>
   <div><b>Horario</b><span id="hrs"></span></div>
  </div>
 </div></section>
 
 <footer><div class="w">
  <div class="cols">
-  <div><a class="logo" href="#inicio"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="106" r="84"/><circle cx="100" cy="52" r="12"/><path d="M100 64v56M36 82h128M44 54l56 20 56-20M100 120l-12 58M100 120l12 58M100 120l-46 46M100 120l46 46"/></svg><span><i>Silvia Navarro</i><b>Fisioterapia</b></span></a><p class="sc" style="margin-top:14px;font-size:24px">Cuidamos cada cita</p></div>
+  <div><a class="logo" href="#inicio"><img class="mk" src="img/logo-vitruvio.png" alt=""><span><b>Silvia Navarro</b><i>Fisioterapeuta</i></span></a><p class="sc" style="margin-top:14px;font-size:24px">Cuidamos cada cita</p></div>
   <div><h4>Navegación</h4><ul><li><a href="#tratamientos">Tratamientos</a></li><li><a href="#reservar">Reservar cita</a></li><li><a href="#quien-soy">Quién soy</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
   <div><h4>Tratamientos</h4><ul id="ftr"></ul></div>
-  <div><h4>Contacto</h4><ul><li>653 784 733</li><li>C/ William Shakespeare, Residencial Janamar 2, Jerez</li><li><a href="https://wa.me/34653784733" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li></ul></div>
+  <div><h4>Contacto</h4><ul><li>653 784 733</li><li>C/ William Shakespeare, Residencial Janamar 2, Jerez</li><li><a href="#reservar">Reservar cita online</a></li></ul></div>
  </div>
  <div class="bt"><span>© 2026 Silvia Navarro · Fisioterapia. Todos los derechos reservados.</span><span><a href="#inicio">Aviso legal</a><a href="#inicio">Privacidad</a><a href="#panel">Acceso privado</a></span></div>
 </div></footer>
 
-<div class="waf"><span>¿Hablamos? Pide tu cita</span><a href="https://wa.me/34653784733?text=Hola%20Silvia%2C%20me%20gustar%C3%ADa%20pedir%20cita." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.9S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9 0-5.9 4.9-10.7 10.9-10.7S26.9 9.9 26.9 15.8 22 26.4 16 26.4zm6-8c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 2.9 1.1 3.4.9 4.1.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a></div>
 </div>
 
 <!-- ================= PANEL INTERNO ================= -->
 <div id="pan" hidden>
 <div class="login" id="login">
  <div class="bx">
-  <div class="logo"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="106" r="84"/><rect x="34" y="38" width="132" height="140" rx="2" opacity=".45"/><circle cx="100" cy="52" r="12"/><path d="M100 64v56M36 82h128M44 54l56 20 56-20M100 120l-12 58M100 120l12 58M100 120l-46 46M100 120l46 46"/></svg><span><i>Silvia Navarro</i><b>Fisioterapia</b></span></div>
+  <div class="logo"><img class="mk" src="img/logo-vitruvio.png" alt=""><span><b>Silvia Navarro</b><i>Fisioterapeuta</i></span></div>
   <h2>Panel privado</h2>
   <p class="tiny">Prototipo: elige con qué perfil entrar. En la versión real, acceso con usuario, contraseña y verificación en dos pasos.</p>
   <button class="btn" data-act="login" data-u="s">Entrar como Silvia</button>
@@ -102,7 +102,7 @@
  </div>
 </div>
 <div id="app" hidden>
- <div class="top"><div class="w"><a class="logo" href="#inicio"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="106" r="84"/><circle cx="100" cy="52" r="12"/><path d="M100 64v56M36 82h128M44 54l56 20 56-20M100 120l-12 58M100 120l12 58M100 120l-46 46M100 120l46 46"/></svg><span><i>Silvia Navarro</i><b>Panel</b></span></a><div class="u"><span id="who"></span><button class="btn q s" data-act="logout">Salir</button></div></div></div>
+ <div class="top"><div class="w"><a class="logo" href="#inicio"><img class="mk" src="img/logo-vitruvio.png" alt=""><span><b>Silvia Navarro</b><i>Panel interno</i></span></a><div class="u"><span id="who"></span><button class="btn q s" data-act="logout">Salir</button></div></div></div>
  <nav class="tabs" id="tabs"></nav>
  <main class="main" id="view"></main>
 </div>

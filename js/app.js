@@ -1,6 +1,6 @@
 // Silvia Navarro Fisioterapia — prototipo (datos de ejemplo en localStorage)
 {
-const K='silvia-fisio-demo-v4';
+const K='silvia-fisio-demo-v5';
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -34,7 +34,7 @@ const ICON=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 // Ilustraciones para los huecos sin foto (se sustituyen por fotos reales desde el panel)
 const ART={
- hero:'<svg class="art" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="100" cy="106" r="84"/><rect x="34" y="38" width="132" height="140" rx="2" opacity=".45"/><circle cx="100" cy="52" r="12"/><path d="M100 64v56M36 82h128M44 54l56 20 56-20M100 120l-12 58M100 120l12 58M100 120l-46 46M100 120l46 46"/></svg>',
+ hero:'<img class="vit" src="img/vitruvio.webp" alt="Hombre de Vitruvio, de Leonardo da Vinci">',
  silvia:'<svg class="art" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="100" cy="72" r="34"/><path d="M36 186c6-40 32-62 64-62s58 22 64 62"/></svg>',
  ciat:'<svg class="art" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="100" cy="30" r="14"/><path d="M100 44v62M100 106l-18 80M100 106l18 80"/><path d="M100 104c-6 20-12 50-16 76" stroke-dasharray="4 7" opacity=".7"/><path d="M70 62l30 8 30-8"/></svg>',
  lumb:'<svg class="art" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M100 20c-10 30-14 60-6 90s10 50 6 70"/>'+[0,1,2,3,4,5,6].map(i=>`<rect x="${82-(i>3?6:0)}" y="${28+i*21}" width="36" height="14" rx="5"/>`).join('')+'<circle cx="100" cy="134" r="30" opacity=".4"/></svg>',
@@ -78,13 +78,17 @@ const pastSlot=(ds,t)=>{const d=parse(ds);d.setHours(0,toMin(t));return d<new Da
 const log=act=>{S.log.unshift({ts:Date.now(),who:U,act});S.log=S.log.slice(0,300)};
 const msg=(ch,to,text,btn)=>{S.msgs.unshift({id:uid(),ts:Date.now(),ch,to,text,btn});S.msgs=S.msgs.slice(0,100)};
 const gsync=(a,kind)=>{if(!S.gcal.on)return;const p=pat(a.pid);S.gcal.ev.unshift({ts:Date.now(),kind,text:`${p?p.name:''} · ${fS(a.date)} ${a.time}`});S.gcal.ev=S.gcal.ev.slice(0,40)};
-const T_CONF=(p,a)=>`Asunto: Tu cita de fisioterapia está reservada\n\nHola, ${first(p.name)}. Tu cita está reservada para el ${fL(a.date)} a las ${a.time} h.\nPuedes consultarla o pedir cambios desde el enlace seguro de este correo.`;
+const T_CONF=(p,a)=>`Asunto: Tu cita de fisioterapia está reservada\n\nHola, ${first(p.name)}. Tu cita está reservada para el ${fL(a.date)} a las ${a.time} h.\nDos días antes te enviaremos un recordatorio para que la confirmes. Puedes consultarla o pedir cambios desde el enlace seguro de este correo.`;
+const T_REMM=(p,a)=>`Asunto: Recordatorio: tu cita es el ${fL(a.date)}\n\nHola, ${first(p.name)}. Te recordamos tu cita de fisioterapia el ${fL(a.date)} a las ${a.time} h.\nConfirma tu asistencia o cámbiala desde el enlace seguro de este correo.`;
 const T_REM=(p,a)=>`Hola, ${first(p.name)}. Te recordamos tu cita de fisioterapia el ${fL(a.date)} a las ${a.time} h.\nPor favor, confirma tu asistencia.`;
+const remind=a=>{const p=pat(a.pid);if(!p)return;if(p.wa!==false)msg('wa',p.name,T_REM(p,a),'CONFIRMAR CITA · CAMBIAR O CANCELAR');if(p.email)msg('email',p.name,T_REMM(p,a),'CONFIRMAR CITA');a.rem=Date.now()};
+// Simula la tarea programada: recordatorio automático a las citas de los próximos 2 días
+const autoRemind=()=>{if(!S.auto.rem)return 0;const lim=ymd(addD(today,2));let n=0;S.appts.forEach(a=>{if(live(a)&&a.status==='reservada'&&!a.rem&&a.date>=T&&a.date<=lim&&!pastSlot(a.date,a.time)){remind(a);n++}});if(n)save();return n};
 const T_WAIT=(p,a)=>`Hola, ${first(p.name)}. Ha quedado libre una cita que encaja con tu disponibilidad: ${fL(a.date)} a las ${a.time} h.\nPuedes reservarla mientras siga disponible.`;
 function hoursText(){const g=[];ORD.forEach(d=>{const w=S.cfg.week[d];if(!w.on)return;const k=w.r.filter(x=>x[0]&&x[1]).map(([a,b])=>`${a}–${b}`).join(' y ');const l=g[g.length-1];if(l&&l.k===k&&ORD.indexOf(l.e)+1===ORD.indexOf(d))l.e=d;else g.push({s:d,e:d,k})});return g.map(x=>`${DC[x.s]}${x.s!==x.e?'–'+DC[x.e]:''} · ${x.k}`).join('<br>')||'Consultar'}
 
 // ---------- Fotos ----------
-function paintPhotos(){document.querySelectorAll('[data-photo]').forEach(el=>{const k=el.dataset.photo,src=S.photos[k];el.querySelectorAll('img,.art,.tag').forEach(n=>n.remove());el.insertAdjacentHTML('afterbegin',src?`<img alt="" src="${esc(src)}">`:(ART[k]||'')+(el.closest('#pub')?'<span class="tag">Foto pendiente</span>':''))})}
+function paintPhotos(){document.querySelectorAll('[data-photo]').forEach(el=>{const k=el.dataset.photo,src=S.photos[k];el.querySelectorAll(':scope>img,:scope>.art,:scope>.tag').forEach(n=>n.remove());el.insertAdjacentHTML('afterbegin',src?`<img alt="" src="${esc(src)}">`:(ART[k]||'')+(el.closest('#pub')&&k!=='hero'?'<span class="tag">Foto pendiente</span>':''))})}
 
 // ---------- Web pública ----------
 function renderPubStatic(){
@@ -98,10 +102,10 @@ const days=()=>{const o=[];for(let i=0;o.length<15&&i<60;i++){const ds=ymd(addD(
 const slotsFor=ds=>slotsOf(ds).map(t=>({t,ok:!pastSlot(ds,t)&&!!freePro(ds,t)}));
 function renderBk(){
  const f=$('bkf');
- if(bk.done){const{p,a,linked}=bk.done;f.innerHTML=`<div class="ok"><div class="ci"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>${bk.wait?'Estás en la lista de espera':'Cita reservada'}</h3><p class="tiny" style="margin-top:6px">${bk.wait?`Te avisaremos por WhatsApp cuando se libere un hueco de ${esc(svcName(a.svc))}.`:`${esc(svcName(a.svc))} · ${esc(fL(a.date))} · ${a.time} h`}</p>${bk.wait?'':`<div class="mail"><div class="tiny">Email que recibe el paciente</div>${esc(T_CONF(p,a)).replace(/\n/g,'<br>')}</div>`}<p class="tiny" style="margin-top:14px">${linked?'Ya tenías ficha: la cita se ha añadido a tu historial.':'Se ha creado tu ficha de paciente automáticamente.'}</p><button type="button" class="btn g" style="margin-top:18px" data-act="bkreset">Hacer otra reserva</button></div>`;return}
+ if(bk.done){const{p,a,linked}=bk.done;f.innerHTML=`<div class="ok"><div class="ci"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>${bk.wait?'Estás en la lista de espera':'Cita reservada'}</h3><p class="tiny" style="margin-top:6px">${bk.wait?`Te avisaremos por WhatsApp cuando se libere un hueco de ${esc(svcName(a.svc))}.`:`${esc(svcName(a.svc))} · ${esc(fL(a.date))} · ${a.time} h`}</p>${bk.wait?'':`<div class="mail"><div class="tiny">Email que recibe el paciente</div>${esc(T_CONF(p,a)).replace(/\n/g,'<br>')}</div>`}<p class="tiny" style="margin-top:10px">Dos días antes te llegará un recordatorio por ${bk.done.p.wa===false?'email':'WhatsApp y email'} para confirmarla.</p><p class="tiny" style="margin-top:6px">${linked?'Ya tenías ficha: la cita se ha añadido a tu historial.':'Se ha creado tu ficha de paciente automáticamente.'}</p><button type="button" class="btn g" style="margin-top:18px" data-act="bkreset">Hacer otra reserva</button></div>`;return}
  const ds=days();if(!bk.date||!ds.includes(bk.date))bk.date=ds.find(d=>slotsFor(d).some(s=>s.ok))||ds[0];
  const sl=bk.date?slotsFor(bk.date):[],none=!sl.some(s=>s.ok);
- f.innerHTML=`<h3>Reserva tu cita</h3><p class="tiny">Sesiones de ${S.cfg.dur} minutos · Silvia asigna el profesional</p>
+ f.innerHTML=`<h3>Reserva tu cita</h3><p class="tiny">Sesiones de ${S.cfg.dur} minutos · Confirmación por email al momento</p>
  <div class="k">Tratamiento</div><div class="chips">${SERV.map(s=>`<button type="button" class="chip" aria-pressed="${bk.svc===s.id}" data-act="svc" data-s="${s.id}">${s.name}</button>`).join('')}</div>
  <div class="k">Día</div><div class="days">${ds.map(d=>{const x=parse(d);return`<button type="button" class="chip" aria-pressed="${bk.date===d}" data-act="day" data-d="${d}"><small>${DC[x.getDay()]}</small>${x.getDate()}<small>${MES[x.getMonth()].slice(0,3)}</small></button>`}).join('')}</div>
  ${bk.date?`<div class="k">Hora · ${esc(fL(bk.date))}</div><div class="chips tm">${sl.map(s=>`<button type="button" class="chip" aria-pressed="${bk.time===s.t}" data-act="time" data-t="${s.t}" ${s.ok?'':'disabled'}>${s.t}</button>`).join('')}</div>`:''}
@@ -109,7 +113,7 @@ function renderBk(){
  <div class="k">Tus datos</div>
  <div class="g2"><div><label for="b_n">Nombre y apellidos</label><input id="b_n" autocomplete="name" required></div><div><label for="b_t">Móvil</label><input id="b_t" type="tel" autocomplete="tel" inputmode="tel" required></div>
  <div><label for="b_e">Email</label><input id="b_e" type="email" autocomplete="email" required></div><div><label for="b_b">Fecha de nacimiento</label><input id="b_b" type="date" required></div></div>
- <label class="ck"><input type="checkbox" id="b_wa" checked>Acepto recibir el recordatorio de mi cita por WhatsApp.</label>
+ <label class="ck"><input type="checkbox" id="b_wa" checked>Quiero recibir el recordatorio de mi cita también por WhatsApp.</label>
  <p class="tiny" id="b_err" style="color:var(--warn);margin-top:12px" hidden></p>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn" type="submit" style="flex:1 1 200px">Confirmar reserva</button><button class="btn g" type="button" data-act="bkwait">Lista de espera</button></div>
  <p class="tiny" style="margin-top:14px">Tus datos solo se usan para gestionar la cita. Los avisos no incluyen información clínica.</p>`;
@@ -141,6 +145,7 @@ const TABS=[['agenda','Agenda'],['pacientes','Pacientes'],['horario','Horario y 
 const can=t=>U==='s'||['agenda','pacientes'].includes(t);
 function renderPanel(){
  $('login').hidden=!!U;$('app').hidden=!U;if(!U)return;
+ if(U==='s')autoRemind();
  $('who').textContent=S.pros[U]+(U==='s'?' · Administradora':' · Profesional');
  $('tabs').innerHTML=TABS.filter(([k])=>can(k)).map(([k,l])=>`<button data-act="tab" data-t="${k}" aria-current="${tab===k}">${l}</button>`).join('');
  ({agenda:vAgenda,pacientes:vPac,horario:vHor,espera:vWait,mensajes:vMsg,google:vG,web:vWeb,ajustes:vAj,registro:vLog})[tab]();
@@ -237,10 +242,10 @@ function bubble(m){return `<div style="margin-bottom:14px"><div class="tiny" sty
 function vMsg(){
  const lim=ymd(addD(today,2));
  const up=S.appts.filter(a=>a.status==='reservada'&&a.date>=T&&a.date<=lim).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
- const A=[['conf','Confirmación por email','Al reservar, el paciente recibe un email con enlace para gestionar su cita.'],['rem','Recordatorio por WhatsApp','48 horas antes, con botón para confirmar asistencia. Solo a quien lo ha autorizado.'],['wait','Aviso de lista de espera','Al liberarse un hueco, se propone avisar a quien encaje.']];
+ const A=[['conf','Confirmación por email','Al reservar, el paciente recibe un email con enlace para gestionar su cita.'],['rem','Recordatorio 2 días antes','Por WhatsApp (a quien lo ha autorizado) y por email, con botón para confirmar, cambiar o cancelar. Se envía solo.'],['wait','Aviso de lista de espera','Al liberarse un hueco, se propone avisar a quien encaje.']];
  $('view').innerHTML=`<div class="ttl"><h2>Mensajes</h2></div>
  <div class="two"><div style="display:grid;gap:16px"><div class="box"><h3 style="margin-bottom:6px">Automatizaciones</h3>${A.map(([k,t,d])=>`<div class="sw"><span><b>${t}</b><br><small class="tiny">${d}</small></span><input type="checkbox" class="tg" id="au_${k}" data-act="auto" data-k="${k}" ${S.auto[k]?'checked':''} aria-label="${t}"></div>`).join('')}<p class="tiny" style="margin-top:10px">Los avisos nunca incluyen diagnósticos ni información clínica.</p></div>
- <div class="box"><h3 style="margin-bottom:6px">Recordatorios de las próximas 48 h</h3>${up.map(a=>{const p=pat(a.pid);return`<div class="row"><span>${esc(p.name)}<br><small class="tiny">${esc(fL(a.date))} · ${a.time}${p.wa===false?' · sin permiso de WhatsApp':''}</small></span><span style="display:flex;gap:8px"><button class="btn s" data-act="rem" data-id="${a.id}" ${p.wa===false?'disabled':''}>Enviar</button><button class="btn q s" data-act="conf" data-id="${a.id}">Marcar confirmada</button></span></div>`}).join('')||'<p class="tiny">No hay citas sin confirmar en las próximas 48 h.</p>'}</div></div>
+ <div class="box"><h3 style="margin-bottom:6px">Citas de los próximos 2 días sin confirmar</h3>${up.map(a=>{const p=pat(a.pid);return`<div class="row"><span>${esc(p.name)}<br><small class="tiny">${esc(fL(a.date))} · ${a.time}${a.rem?' · recordatorio enviado '+fTs(a.rem):''}${p.wa===false?' · solo email':''}</small></span><span style="display:flex;gap:8px"><button class="btn s" data-act="rem" data-id="${a.id}">${a.rem?'Reenviar':'Enviar'}</button><button class="btn q s" data-act="conf" data-id="${a.id}">Marcar confirmada</button></span></div>`}).join('')||'<p class="tiny">No hay citas sin confirmar en las próximas 48 h.</p>'}</div></div>
  <div class="box"><h3 style="margin-bottom:14px">Enviados</h3>${S.msgs.map(bubble).join('')||'<p class="tiny">Aún no se ha enviado nada. Prueba a reservar desde la web o a enviar un recordatorio.</p>'}<p class="tiny">En el prototipo el envío es simulado.</p></div></div>`;
 }
 // Google Calendar
@@ -331,7 +336,7 @@ document.addEventListener('click',e=>{
  case'sel':sel=id;log(`Consultó la ficha de ${pat(id).name}`);save();vPac();break;
  case'msave':{const d=$('m_d').value,t=$('m_t').value,p=$('m_p').value;
   if((d!==ap.date||t!==ap.time||p!==ap.pro)&&(blocked(d,p)||S.appts.some(a=>a!==ap&&live(a)&&a.date===d&&a.time===t&&a.pro===p))){$('m_err').textContent=`${S.pros[p]} no está libre ese día y hora.`;$('m_err').hidden=false;break}
-  const moved=d!==ap.date||t!==ap.time,old={date:ap.date,time:ap.time};Object.assign(ap,{date:d,time:t,pro:p,status:$('m_s').value});log(`Modificó la cita de ${pat(ap.pid).name}`);gsync(ap,'Actualizada');save();close();vAgenda();
+  const moved=d!==ap.date||t!==ap.time,old={date:ap.date,time:ap.time};Object.assign(ap,{date:d,time:t,pro:p,status:$('m_s').value});if(moved)delete ap.rem;log(`Modificó la cita de ${pat(ap.pid).name}`);gsync(ap,'Actualizada');save();close();vAgenda();
   if(moved&&S.auto.wait&&old.date>=T&&S.wait.length)offerModal(old,S.wait);break}
  case'mdone':ap.status='realizada';log(`Marcó realizada la cita de ${pat(ap.pid).name}`);gsync(ap,'Actualizada');save();close();vAgenda();break;
  case'mcancel':ap.status='cancelada';log(`Canceló la cita de ${pat(ap.pid).name}`);gsync(ap,'Eliminada');save();close();vAgenda();if(S.auto.wait)offerModal(ap,S.wait.filter(w=>w.pid!==ap.pid));break;
@@ -341,7 +346,7 @@ document.addEventListener('click',e=>{
  case'offer':{const w=S.wait.find(x=>x.id===id),s=nextFree();if(!s){open('<h3>Sin huecos</h3><p class="tiny">No hay huecos libres en las próximas semanas.</p><div class="ft"><button class="btn q" data-act="close">Cerrar</button></div>');break}offerModal(s,[w]);break}
  case'send-offer':{const w=S.wait.find(x=>x.id===id),p=pat(w.pid);msg('wa',p.name,T_WAIT(p,{date:b.dataset.d,time:b.dataset.t}),'RESERVAR HUECO');log(`Avisó a ${p.name} de un hueco libre`);save();b.textContent='Enviado';b.disabled=true;b.classList.add('q');break}
  case'wdel':S.wait=S.wait.filter(x=>x.id!==id);save();vWait();break;
- case'rem':{const p=pat(ap.pid);msg('wa',p.name,T_REM(p,ap),'CONFIRMAR CITA');save();vMsg();break}
+ case'rem':remind(ap);save();vMsg();break;
  case'conf':ap.status='confirmada';gsync(ap,'Actualizada');save();vMsg();break;
  case'bdel':S.blocks=S.blocks.filter(x=>x.id!==id);log('Quitó un cierre');save();vHor();break;
  case'dur':readH();hEdit.dur=Number(b.dataset.n);vHor();break;

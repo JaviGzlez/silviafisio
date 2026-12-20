@@ -2,44 +2,46 @@
 
 Web pública con reserva de citas y panel interno de gestión para el centro de fisioterapia de Silvia Navarro (Jerez).
 
-> **Estado: prototipo.** Todo funciona en el navegador con **datos de ejemplo** guardados en `localStorage`. No hay backend, login real, envío real de WhatsApp/email ni conexión real con Google Calendar. **No usar con datos de pacientes reales** hasta tener la versión con backend.
+> **Estado: prototipo.** Funciona en el navegador con **datos de ejemplo** en `localStorage`. No hay backend, login real, envío real de email/WhatsApp ni conexión real con Google Calendar. **No usar con datos de pacientes reales** hasta tener la versión con backend.
 
 ## Estructura
 
 ```
-index.html       Web pública + panel (el panel está en /#panel)
-css/styles.css   Estilos
-js/app.js        Lógica: reservas, agenda, horario, fichas, lista de espera, mensajes, Google Calendar
-img/logo.svg     Logo / favicon
+index.html                 Web pública + panel (/#panel)
+css/styles.css             Estilos
+js/app.js                  Lógica
+img/logo-vitruvio.png      Logo (Hombre de Vitruvio, tinta sepia, fondo transparente)
+img/logo-vitruvio-1024.png Logo en alta resolución
+img/vitruvio.webp          Dibujo completo para la portada (hasta que haya foto)
+img/favicon.svg            Favicon (versión simplificada, legible a 16–32 px)
+img/apple-touch-icon.png   Icono iPhone/iPad · img/icon-512.png icono grande
 ```
 
-HTML/CSS/JS sin dependencias ni build. Fuentes: Inter y Caveat (Google Fonts).
-
-## Probar en local
-
-```bash
-npx serve .        # o: python3 -m http.server 8000
-```
+El dibujo de Leonardo da Vinci (c. 1490) es de dominio público.
 
 ## Desplegar en Vercel
 
-Los archivos tienen que estar en la **raíz del repo** (no dentro de una subcarpeta).
-Vercel → importar el repo → Framework preset **Other**, sin build command, output vacío.
+Archivos en la **raíz del repo**. Vercel → importar repo → preset **Other**, sin build command.
 
-## Qué incluye
+## Flujo de avisos al paciente
 
-- **Web pública:** portada con foto, tira de tratamientos, tarjetas, reserva en 3 pasos sin cuenta (con consentimiento de WhatsApp), lista de espera, quién soy, contacto, botón flotante de WhatsApp.
-- **Panel – Silvia (admin):**
-  - Agenda semanal de 2 profesionales (columnas según los días abiertos).
-  - **Horario y vacaciones:** duración de cita (15/20/30/45/60 min, por defecto 30), días abiertos y dos tramos por día; vacaciones, festivos y cierres por profesional o de todo el centro. La web pública solo ofrece esos huecos.
-  - Pacientes e historia clínica (notas fechadas, documentos, edad calculada).
-  - Lista de espera, mensajes automáticos (simulados), **Google Calendar** (conexión simulada + exportación .ics real), fotos de la web, registro de accesos.
-- **Panel – colaborador:** solo sus citas y las fichas de sus pacientes.
+1. Reserva en la web → **email de confirmación** al momento.
+2. **2 días antes** → recordatorio por **email** y por **WhatsApp** (si lo ha aceptado en el formulario), con botón para confirmar, cambiar o cancelar.
+3. La confirmación del paciente marca la cita como *Confirmada* en la agenda.
+
+En el prototipo, el envío se simula al entrar al panel (pestaña Mensajes).
+
+## Panel
+
+- Agenda semanal (2 profesionales), pacientes e historia clínica, lista de espera.
+- **Horario y vacaciones:** duración de cita (por defecto 30 min), días y tramos, vacaciones/festivos/cierres.
+- **Google Calendar:** conexión simulada + exportación .ics.
+- Fotos de la web, ajustes, registro de accesos. El colaborador solo ve sus citas y pacientes.
 
 ## Pendiente para producción
 
-- Backend (propuesta: Next.js + Supabase): auth real con 2FA, permisos por profesional (RLS), documentos cifrados, copias y registro de accesos en servidor.
-- Google Calendar API (OAuth de la cuenta de Silvia): crear/actualizar/borrar evento al crear/mover/cancelar cita, en un calendario «Citas fisioterapia», sin datos clínicos.
-- WhatsApp Business Platform (Cloud API): plantillas de utilidad (recordatorio 48 h, aviso de hueco), webhook del botón "Confirmar cita", tarea programada.
-- Email transaccional con enlace privado para gestionar la cita.
+- Next.js + Supabase: auth con 2FA, permisos (RLS), documentos cifrados, copias y registro en servidor.
+- Email transaccional (p. ej. Resend) con enlace privado para gestionar la cita.
+- WhatsApp Cloud API: plantillas de utilidad (recordatorio), webhook de los botones, tarea programada diaria.
+- Google Calendar API (OAuth de Silvia): crear/actualizar/borrar eventos en «Citas fisioterapia».
 - Aviso legal, privacidad y RGPD (datos de salud). Fotos reales.
