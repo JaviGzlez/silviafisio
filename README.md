@@ -35,6 +35,7 @@ En el prototipo, el envío se simula al entrar al panel (pestaña Mensajes).
 
 - Portada (`#inicio`), una página por tratamiento (`#ciatica`, `#lumbalgia`, `#problemas-musculares`, `#lesiones-deportivas`, `#drenaje-linfatico`), blog (`#blog`) y cada artículo (`#<slug-del-artículo>`).
 - Reserva con calendario mensual: solo se marcan los días con huecos libres; al tocar un día salen las horas.
+- La web es siempre clara (no cambia con el modo oscuro del dispositivo).
 - Los textos de los tratamientos son orientativos y deben revisarse con Silvia.
 
 ## Panel
